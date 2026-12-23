@@ -1,0 +1,31 @@
+# 맥에서 설치 스크립트 시험: 빈 임시 홈 폴더에 설치하고, 이미 쓰던 설정이 있는 홈과 툴이 없는 홈도 시험한다.
+# Orca와 봇 만들기는 가짜 orca 명령으로 대신한다(setup/selftest.mjs). 공개 저장소만 받으므로 키가 필요 없다.
+name: mac 설치 시험
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['setup/**', 'souls/**', 'templates/ME.md', 'README.md', '.github/workflows/mac-install-test.yml']
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: trevi-bots
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jaechi-factory/trevi-rules
+          path: trevi-rules
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 클로드·코덱스 명령 설치
+        run: npm install -g @anthropic-ai/claude-code@2.1.353 @openai/codex@0.179.0
+      - name: 설치 시험
+        run: node trevi-bots/setup/selftest.mjs --rules trevi-rules

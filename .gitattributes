@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+# 검수 도장(~/projects/trevi-rules/hooks/review-gate.mjs)이 지키는 위험 파일
+/.gitattributes trevi-review
+/.gitignore trevi-review
+/AGENTS.md trevi-review
+/CLAUDE.md trevi-review
+/TEAM.md trevi-review
+/souls/** trevi-review
+/setup/** trevi-review
+/.github/** trevi-review
