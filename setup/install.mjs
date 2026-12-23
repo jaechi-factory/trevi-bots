@@ -57,7 +57,7 @@ const EXTERNAL = [
   { name: 'anthropic-skills', repo: 'https://github.com/anthropics/skills.git', ref: 'c82f95bc9d46711013adb11f692bcd915f559ce0', items: [['skills/frontend-design', 'skills/frontend-design']] },
   { name: 'ui-ux-pro-max', repo: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git', ref: '9086b9277b88b529978a22dc523e05596206442d', items: [
     ['.claude/skills/ui-ux-pro-max', 'skills/ui-ux-pro-max'], ['LICENSE', 'skills/ui-ux-pro-max/LICENSE']] },
-  { name: 'ben-ux-feedback', repo: 'https://github.com/jaechi-factory/ben-ux-feedback.git', ref: 'efaf1c47038723b4ec8bae246b14a9148c07aadd', items: [['skill/ben-ux-feedback', 'skills/ben-ux-feedback']] },
+  { name: 'ben-ux-feedback', repo: 'https://github.com/jaechi-factory/ben-ux-feedback.git', ref: 'd2c74c6b16b7dd81ccca724fd4b59203fbd1ac6a', items: [['skill/ben-ux-feedback', 'skills/ben-ux-feedback']] },
   { name: 'ben-ux-writing', repo: 'https://github.com/jaechi-factory/ben-ux-writing.git', ref: 'a0cc91e3d31b16c1eaec0446ac752872edba3cb1', items: [['plugin/skills/ben-ux-writing', 'skills/ben-ux-writing']] },
 ];
 // 코덱스에서도 쓰는 스킬: ~/.agents/skills/<이름> → ~/.claude/skills/<이름> 연결
