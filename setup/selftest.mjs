@@ -599,7 +599,7 @@ function removal(mine) {
   const after = all(), changed = Object.keys(before).filter(k => before[k] !== after[k]), extra = Object.keys(after).filter(k => before[k] === undefined);
   ok(changed.length === 0, `${label} 설치 전 내 파일이 모두 그대로임${changed.length ? ` (다름: ${changed.join(', ')})` : ''}`);
   // claude·codex 명령이 돌기만 해도 스스로 만드는 파일은 뺀다. 그 안에도 트레비 흔적은 없어야 한다.
-  const tools = /^\.(claude|codex|agents)$|^\.claude\/(backups|plugins)(\/|$)|^\.codex\/(\.sandbox|\.sandbox_migration|\.tmp|installation_id|plugins|skills)(\/|$)/;
+  const tools = /^\.(claude|codex|agents)$|^\.claude\/(backups|plugins)(\/|$)|^\.codex\/(\.sandbox|\.sandbox_migration|\.tmp|installation_id|plugins|shell_snapshots|skills|tmp)(\/|$)/;
   const trace = extra.filter(k => !tools.test(k) || (after[k] !== '폴더' && /trevi|ponytail|ko-guard/i.test(k + Buffer.from(after[k], 'base64').toString('utf8'))));
   ok(trace.length === 0, `${label} 트레비가 만든 것이 백업 말고는 남지 않음${trace.length ? ` (남음: ${trace.join(', ')})` : ''}`);
 }
